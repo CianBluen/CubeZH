@@ -1,0 +1,1055 @@
+ACCESS TO BOARD SELECTOR
+ACCESS TO CROSS SELECTOR
+ACCESS TO EXAMPLE SELECTOR
+ACCESS TO MCU SELECTOR
+About
+Accept
+Access denied
+Action
+Active
+Add
+Add Columns for Selected Criterias
+Add Pack Software components to the Project
+Add Step
+Add User Battery
+Add User SMPS
+Add a Third Party
+Add a new Application
+Add new IDE
+Add new Url
+Add pack software component to the project
+Add to favorites
+Additional Interface
+Additional board
+Additional component
+Address
+Address map
+Advanced Settings
+After Code Generation
+After build in PCC
+Alignment
+All
+Allowed
+Alternate Function
+Alternate Pin Background Color
+Alternate Pin Text Color
+Analog
+Analytics plugin initialized failed
+Analytics plugin initialized with success
+Angled
+Application
+Application Structure
+Apply
+Archive
+Arial
+Attribute
+Audio Line Input
+Audio Line Output
+Audio Processor
+Authentication
+Auto
+Auto Refresh OFF
+Auto Refresh ON
+Automatic Check
+Automatic Import
+Automatically refresh data at application start
+Automaticaly Update for a Patch
+Available
+BSP APIs
+BSP Library
+Back to Standard Mode
+Bare metal feature available
+Based on Driver
+Basic
+Battery
+Battery Capacity not found
+Battery Changed
+Battery Self Discharge not found
+Before
+Before Code Generation
+Before build in PCC
+Bell
+Best fit
+Bias
+Black
+Block Diagram
+Block Pin Background Color
+Block Pin Text Color
+Blue
+Board
+Board Filters
+Board Peripherals
+Board Selector
+Board Support Package Library
+Boards
+Boot Path Image
+Boot Path Information
+Boot Path Selection
+Boot ROM
+Bottom
+Breadcrumb Configuration Button Clicked
+Breadcrumb Home Button Clicked
+Breadcrumb Plugin Button Clicked
+Breadcrumb Project Button Clicked
+Bridge
+Browse
+Builder
+Bundle
+Button
+Buy
+CAD Model
+CAD Resources
+CHECK FOR UPDATES
+CHECK LPBAM DESIGN
+CID Filtering
+CID Selection
+COMMUNICATION INTERFACE
+CPU Frequency Changed
+CSV file generation
+Camera
+Cancel
+Cancel Update
+Cancel selection
+Cannot save downloaded File
+Category
+Center
+Change on peripheral selection
+Check
+Check All
+Check Connection
+Check File type
+Check Software
+Check Update Manager
+Check and Update Settings
+Check for Update
+Checker
+Checkerboard
+Checking data consistency
+Checking license
+Checking package integrity
+Choose DeviceTree Root Folder
+Choose Temperature
+Choose Template Folder
+Choose legend color
+Cid
+Circular Mode
+Class
+Clear Pinouts
+Clear Recent Projects List
+Clear Signals that have no associated mode
+Clear Single Mapped Signals
+Clear content
+Click for information
+Click here to open the license agreement
+Click to download
+Click to execute
+Click to view more details
+Click to visit ST home page
+Clock Configuration
+Clock Tree Configuration
+Clock configuration
+Close
+Close Project
+Close confirmation
+Close current Project
+Close unexpected dialog
+Code
+Code Generation Configuration
+Code Generator
+Code generator
+Collapse
+Collapse All
+Collapse all
+Collapse all filters sections
+Collapse all sections
+Collapsed
+Color
+Colors
+Combo
+Coming soon
+Comments
+Commercial Part No
+Commercial Part Number
+Company name
+Compare Error
+Compare Project
+Compare Projects
+Compare Projects ProgressBar
+Compare Result
+Compare existing IOC with current project configuration
+Comparison done
+Comparison failed
+Compiler Optimizations
+Component
+Component dependencies
+Condition
+Config Files Location
+Configuration
+Configure
+Configure your connection settings
+Confirm
+Confirm Password
+Confirm the Project Settings please
+Connect
+Connected
+Connection Parameters
+Connection settings
+Connectivity
+Connectivity and Data Management
+Connector
+Constant Name Error
+Constant Value Error
+Constructor for the treetable panel
+Contents
+Context selection Error
+Contextual tooltip
+Coprocessor
+Copy
+Copy link to clipboard
+Copy only the necessary library files
+Core
+Could not get Updater plugin
+Country
+Create a New Project
+Create a new ThirdParties definition
+Cross
+Cross Selector
+Cryptography
+Current
+DDR Interactive
+DDR Test Suite ERROR
+DDR Test Suite Error
+DDR Test Suite Info
+DDR Type
+DDR Width
+DDR utilities binary file
+DRAM Support
+Data Refresh
+Datasheet
+Debug Authentication
+Debug Authentication Configuration
+Debug Connector
+Defalut
+Default
+Default Theme
+Default Viewer
+Default dialog size fits screen size
+DejaVu Sans
+Delete
+Delete an Application
+Denied
+Description
+Destination Folder
+Details
+Details and warnings
+Device Configuration Tool capable
+DeviceTree Root Location
+Dim
+Direction
+Disable All Modes
+Disable All Peripherals
+Disable Auto Refresh
+Disable all Peripherals and Middlewares modes
+Display
+Display Controller
+Display Sequence on external display
+Display Settings
+Display only exact matching results
+Display similar items
+Display size
+Display the Help
+Display the default colors
+Document
+Documentation
+Documents
+Dont care
+Double
+Download
+Download Updater Control File
+Download Updater Description File OK
+Download Updater File
+Download all resources
+Download all resources for selected product
+Download and Unzip selected Files
+Download and Unzip selected Files OK
+Download selected Files
+Downloading selected software packages
+Dual Bank Flash
+Dual Core Boot Mode
+Dummy tooltip
+Duplicate Step
+Dynamic
+Dynamical initializer column
+EXTERNAL MEMORY INTERFACE
+EXTI RIF ID
+East
+Edit
+Edit Config Files
+Eeprom
+Element
+Embedded Sensor
+Embedded Software Packages Manager
+Empty definition error
+Enable All Peripherals
+Enable Auto Refresh
+Enable Full Assert
+Enable Peripherals from Pinout
+Enabled Peripherals
+Encrypt
+End address
+End garbage collector
+Energy
+Enter User Label
+Enter the Queue Name
+Entry
+Error
+Error Invocation Target getPlugin
+Error InvocationTarget getPlugin
+Error NoSuchMethodException getPlugin
+Error while loading license file
+Error with port com on system
+Ethernet
+Example
+Example Filters
+Example Selector
+Example Selector Error
+Examples
+Excel files
+Exception caught
+Exception in the updateTabIcons
+Exclude
+Execute
+Execution
+Exit
+Expand
+Expand all filters sections
+Expand all sections
+Export
+Export to Excel
+External Memory Interface
+External Memory Loader
+External Tools
+Facebook
+Failed to build packs database
+Failed to create Robot
+Failed to create export Compatible MCUs
+Failed to open URL
+Failed to refresh advertisement data
+Failed to refresh advertisement image
+Failure Type
+Favorite
+Favorites
+Feature
+Features
+File
+File Manager
+Filters
+Find Peripheral
+Finish
+Finished
+Firmware Package Name and Version
+Firmware Repository
+First
+Flash
+Flash Support
+Flip Horizontal
+Flip Vertical
+Forum
+Free
+Freq
+Fuchsia
+Functional Block Diagram
+GENERATE CODE
+GIC Settings
+GPIO Type
+Generate CSV pinout text file
+Generate Code
+Generate Report
+Generate Under Root
+Generate source code based on user settings
+Generated files
+Github
+Global
+Go to Extended Mode
+Go to RIF Panel
+Go to ST Community Forum
+Go to ST Facebook profile
+Go to ST Github
+Go to ST Product Longevity Commitment page
+Go to ST Twitter profile
+Go to ST Wiki
+Go to ST YouTube channel
+Go to ST home page
+Graphic Accelerator
+Graphical Boot Representation
+Grayline
+Group
+HAL Settings
+HEAP STILL AVAILABLE
+HSEM RIF ID
+HTML Viewer
+Heap memory threshold exceeded warning
+Hello I am a Jtree
+Help
+Helvetica
+Hide Reserved Aliased regions names
+Hide security beside regions names
+Hide similar items
+Hide the output window
+High
+Home
+IP Handle name
+Idd
+Idd CPU
+Ignore Pinning Status
+Ignore Power Pins
+Ignore System Pins
+Import
+Import Error
+Import MX Settings
+Import Power Consumption Calculator Settings
+Import Project
+Import Project Settings
+Import Status
+Imported Project
+Impossible Step Duplication
+In DS Table
+Include
+Infinite Test
+Info
+Information
+Information available on Wiki
+Input
+Install
+Install or remove embedded software packages
+Install software package from local folder
+Installed
+Intensive
+Intensive with Stress Conditions
+Interest
+Internal error during CubeFW installation
+Interpolation
+Interpolation range Changed
+Interrupted
+Invalid checkConnection registration
+Invalid license file
+Item
+JTree nodes are JCheckBox
+JTree nodes are JLabel
+JTree nodes are strings
+Joystick
+Keep Current Signals Placement
+Keep local download history
+Key
+Key location
+Key not found
+Keyword
+Keywords
+LPBAM MainPanel
+LPBAM Output Log
+LPBAM Settings
+LUT Value
+LUT calculation
+LUT truth table
+Label
+Large Picture
+Last
+Last action fails due to internal error
+Layout reset
+Left
+Legacy
+Legend
+License
+License Agreement
+License acceptance setVisible
+License file reader
+License getfocus event
+Licensing Agreement
+Line
+Linker Settings
+Linux
+List
+List Pinout Compatible MCUs
+Load DDR utilities binary on SYSRAM first
+Load Example
+Load Registers
+Load Searches
+Load a Project
+Load projects then try again
+Load selected File
+Load selected File OK
+Load selected Files
+Loading
+Loading DDR Registers to target
+Loading a project containing graphic firmware configuration
+Local Firmware
+Lock
+Lock Secure Resources
+Locked
+Lookup
+Low Power
+MCU Clock Frequency
+MCU Power Mode
+MCUs Filters
+MCUs List
+MMT Output Log
+MMT panel color
+MPU Clock Frequency
+MPU SUb System Power Mode
+MPU Sub System Clock Frequency
+Mail address field is mandatory
+Mail address not valid
+Manage Software Packs
+Manage interrupts
+Manage user defined Thirdparty
+Manage user defined software package urls
+Manifest Content
+Manifest Version
+Manual
+Manual Check
+Manual Configuration of Proxy Server
+Manual Import
+Manual Refresh Data
+Mapping
+Mark
+Marketing Status
+Mcu
+Mcu Reference
+Mcu and Firmware Package
+Measurements
+Medium
+Memory Card
+Memory Changed
+Memory Management Tool
+Memory regions configuration
+Menu
+Middleware and Software Packs
+Migrate to the latest supported Firmware version
+Migration
+Min
+Minimum Heap Size
+Minimum Stack Size
+Missing Cube Firmware main release directory
+Missing myST information
+Mode
+Mode Changed
+Mode and Configuration
+Mono IO Pin Background Color
+Multiple definition error
+Multiplexed
+NB Backup Registers
+Name
+Name Constant duplicated
+Names
+Nb Backup Registers
+Nb of Battery in parallel not found
+New
+New Library Manager
+New Project
+New Project from Cross Selector
+New Project from Example
+New Project from File menu
+New Project from a Board
+New Step
+New Task
+New version is available
+Next
+Nimbus
+No Configuration
+No Firmware Available
+No Proxy
+No Technical Informations available
+No connection to Manage user defined Thirdparty
+No file
+No function selected
+No information
+No issue found
+No pack available
+No pack found
+No parameters required
+No pending modifications
+No refresh data at application start
+No status about this pack
+NoSuchMethodException exception
+Noise
+None
+North
+Not Connected
+Not Defined
+Not Recommended for New Design
+Not available
+Not in DS Table
+Not installed
+Not the same context project
+Not yet available
+Nothing
+Notification Service
+Null
+Number of GPIOs
+OEM Restricted
+OEM iRoT
+OEM iRoT on going
+OTHER INTERFACE
+OTHER PERIPHERAL
+Obsolete
+Off
+Ok button
+Ongoing
+Only
+Only Non Secure
+Only Secure
+Open
+Open folder
+OpenSTLinux Settings
+Optimize Size
+Optimize Speed
+Oscillator Changed
+Oscillator Frequency Changed
+Otatags
+Other videos
+Other videos panel
+Output
+Outputs
+Overview
+Owner
+PDSC Error setVisible
+PRODUCT INFO
+Pack
+Pack Vendor
+Package
+Packages Manager
+Packs
+Page
+Parameter Settings
+Parent is visible
+Part No
+Password
+Paste
+Patch
+Path
+Pattern
+Pause
+Pdf
+Pdsc error getfocus event
+Pdsc schema issues
+Periph
+Peripheral List
+Peripherals
+Peripherals Selection
+Peripherals and Middlewares Configuration
+Peripherals are sorted alphabetically
+Peripherals are sorted by their categories
+Peripherals information
+Pin In Use Background Color
+Pin In Use Text Color
+Pin Locking
+Pin Moved Background Color
+Pin Moved Text Color
+Pin Not In Use Background Color
+Pin Not In Use Text Color
+Pin Power Background Color
+Pin Power Text Color
+Pin Reservation
+Pin Reserved
+Pin Security assignment
+Pin Single Mapped Background Color
+Pin Stacking
+Pin Unstacked
+Pin locking
+Pin reservation
+Pin to pin Import Error
+Pin to pin compatibility
+Pin unlocking
+Pinout
+Pinout Compatible
+Pinout View Colors
+Pinout View Options
+Pinout view
+Platform
+Please cancel download
+Please enter the name of this configuration
+Please verified the link
+Please wait a few moment
+Plugin
+Popup
+Popup In Use Color
+Popup Not In Use Color
+Port
+Port selection
+Possible Failure Root Cause
+Potentiometer
+Power Consumption Calculator
+Power Supply
+Preview
+Previous
+Price
+Privilege
+Problem during Delete selected Files
+Problem during Download of File
+Problem during load of selected File
+Process is not alive
+Product is discontinued
+Product is in design stage
+Product is in mass production
+Product is under characterization
+Product is under study
+Programming Failed
+Progress
+Project
+Project Folder
+Project Location
+Project Manager
+Project Name
+Project Settings
+Project Structure
+Project Type
+Project not found
+Projects not loaded
+Proposal
+Proxy FTP
+Proxy Server Type
+Proxy status is invalid
+Purple
+Purpose
+Python Machine Path
+Queue Circularity Configuration
+RCC Feature MCO
+RIF Configuration
+RIMU ID
+RIMU IP
+RISAB Region ID
+RISAF Region ID
+Ram
+Random
+Range Changed
+Recent Projects
+Recommendation
+Red
+Redo
+Redo Mode and pinout
+Reference Location
+Refresh
+Refresh Data
+Refresh Data and Technical Docs
+Refresh advertisement image is successful
+Refresh data is successful
+Refresh list with latest available versions
+Refresh resources is successful
+Region size
+Register for checkConnection events
+Registry methods are not available
+Regular Tooltip for Basketball
+Regular Tooltip for Soccer
+Regular Tooltip for blue
+Regular Tooltip for violet
+Regular default popup Tree
+Regular popup Tree
+Reject
+Release
+Reload CAD Resources
+Remember my Credentials
+Remind
+Remove
+Remove button
+Remove from favorites
+Remove pack from local repository
+Remove selected Firmware
+Remove selected Third Parties
+Remove selected ThirdParties definitions
+Rename
+Renaming LPBAM application Error
+Repository Folder
+Request for clean sequence
+Request for save sequence
+Require Authentication
+Required compilers
+Required languages
+Required packs
+Reserved
+Reserved Pin Background Color
+Reserved Pin Text Color
+Reserved region
+Reset
+Reset Clock Configuration
+Reset Configuration
+Reset Layout
+Reset Step Settings
+Reset To Default Color
+Reset all filters
+Reset the pinout configuration
+Reset to XXX
+Reset used GPIOs
+Resize component
+Resolve Clock Issues
+Resource CID
+Resource isolation framework
+Restart
+Restore
+Restore Default
+Restore Pinout
+Restore default IP configuration
+Restore default current IP Configuration
+Restore default values for all peripheral parameters
+Restriction Limitations
+Result
+Result details
+Resume
+Retry
+Right
+Risaf Table
+Risup Table
+Rotate clockwise
+Rotate counter clockwise
+Run test
+Run the Test
+Run the test to have a verdict
+Running Low Memory
+ST Internal Test
+ST iRoT
+ST iRoT on going
+SYSRAM Loading
+Same projects loaded
+Save
+Save As CSV File
+Save Config File
+Save Project
+Save Project As
+Save Search
+Save configuration automatically when generating code
+Save the Project in a new file
+Save the current Project
+Saved dialog size fits screen size
+Search
+Search Options
+Search an Application Region
+Section Information
+Section Suffix
+Section suffix
+Secure
+Secured
+Security
+Security Function
+See Default Color
+See only favorite packs
+See only packs installed without errors
+See only selected components
+Segment
+Select
+Select Components
+Select a country
+Select a target MCU to export
+Select a test
+Select additional software components
+Select an Application
+Select an MCU from the list
+Select an existing project
+Select an import project
+Select file
+Select your Preferred Display
+Select your templates
+Selected Templates
+Sensor
+Separator
+Sequence Generator
+Series
+Set config to modified
+Set unused GPIOs
+Settings
+Settings for software Project
+Shared
+Show
+Show Advanced Parameters
+Show Attribute Warning Messages
+Show Example
+Show Only Packs with Label
+Show Packs with Label
+Show User Label instead of Signal
+Show View
+Show all items
+Show contexts
+Show deprecated packs
+Show differences only
+Show differences only status changed
+Show incompatible packs
+Show only favorites
+Show power domain
+Show selected Application Region
+Show the output window
+Show unsupported packs
+Signal Pinning
+Signal Unpinning
+Signals to remap
+Signature
+Simple DataBus
+Size
+Sleepy End Device
+Slider
+Slider de test Droit
+Slider de test Gauche
+Slider de test bottom
+Smps
+Smps Changed
+Soccer
+Software
+Software Component Class
+Software Folder Access Error
+Software Packs
+Software Packs Component Selector
+Software to browse ST MCUs
+Software to load and update Firmware Packages
+Sort
+Source Folder
+South
+Speaker
+Special state
+Sports
+Standard Mode
+Standard tooltip
+Start Address
+Start My project from Example
+Start My project from MCU
+Start My project from ST Board
+Start Project
+Start Project from Example
+Start Project in External IDE
+Start address
+Start garbage collector
+Start process
+Startup Settings
+Static
+Status
+Stop
+Stopped
+String
+Subject to privacy notice
+Subscribe
+Subtitles
+Successfully registered for notification
+Suggested videos
+Suggested videos panel
+Supplier
+Swap pins
+System
+System Configuration
+System Mode
+System Views
+System view
+TOOLTIP HIDDEN
+TOTAL HEAP USED
+Table not found
+Tag
+Target
+Target Information
+Task name
+Technical Docs
+Technical Documentation
+Temperature Changed
+Temperature in Celcius
+Temperature must be selected
+Template Settings
+Test Sequence
+Text viewer
+There should be at least one Queue
+This Port Com Is Not Available
+This Port Com Is Not Responding
+This is a JList
+This is a JTable
+This is a Short desc
+This is a diagnostic
+This is an extended desc
+This is the McuFamily
+This is the McuName
+This pack does not exist
+Thumbnail
+Timer Function
+Timer stopped
+Title
+Toolchain
+Toolchain Folder Location
+Tools
+Top
+Toptions
+Total capacity changed
+Touch Feature
+Trash
+TrustZone feature available
+Try
+Trying to close windows
+Tutorial Videos
+Tutorial Videos Browser
+Twitter
+Type
+Type of name error
+USB INTERFACE
+USB Port
+UnLock Secure Resources
+Unable to refresh data
+Unable to refresh resources
+Unauthorized pin to pin conversion
+Unavailable
+Uncheck All
+Undo
+Undo Mode and pinout
+Unix
+Unmapped Lock Pin Background Color
+Unmapped Lock Pin Text Color
+Unmark
+Unseen updates
+Unsupported row type
+Untitled
+Update Manager
+Updater
+Updater Settings
+Use Default Path
+Use Default Reference Location
+Use Software Pack Library in the project
+Use System Proxy Parameters
+Use current project
+Use default location
+Use latest available version
+Use this Proxy Server for all Protocols
+User
+User Authentication Manager
+User Button
+User Cancel Download
+User Constant Error
+User Constants
+User Consumption Changed
+User Defined Packs Manager
+User Mmt Reg application not recreation problem
+User Preferences
+User binary semaphore
+User counting semaphore
+User recursive mutex
+Using Non Tabbed software list
+Using external SWT winmgr
+Using swing
+Using tabbed vendor list for thirdparties
+Variant
+Vbus
+Vdd Changed
+Vendor
+Verify Repository
+Version
+Violet
+Waiting progress bar
+Wake up the thread
+Warning
+Warnings
+West
+White
+Width
+Wiki
+Window
+Window Closing event received
+Windows
+Windows Closed
+Wireless
+Wireless Interface
+XML location
+Yellow
+Yes
+Zero Pin Circle Foreground Color
+Zip file
+Zooming Out
+Zooming out

@@ -1,0 +1,13 @@
+*.exe
+*.jar
+*.zip
+*.class
+*.log
+*.ioc
+未翻译文本.txt
+.vs/
+.idea/
+.vscode/
+build/
+bin/
+obj/
