@@ -8,7 +8,7 @@ public class CheckZHRegression {
  public static void main(String[] args)throws Exception{
    SwingUtilities.invokeAndWait(()->{
      try{
-       var d=Class.forName("cubezh.Display");
+       var d=Class.forName("stm32cubemxzh.Display");
        var f=d.getMethod("show",Object.class,String.class);
        var tab=d.getMethod("tab",JTabbedPane.class,int.class,String.class);
        var b=new JButton("New Project"); b.setFont(new Font("Dialog",0,14));
@@ -39,8 +39,21 @@ public class CheckZHRegression {
        JLabel home=new JLabel("<html>Open Existing Projects</html>");
        var doc=((View)home.getClientProperty("html")).getDocument();
        ok(doc.getText(0,doc.getLength()).contains("打开现有工程"));
+       JLabel chip=new JLabel(); chip.setFont(b.getFont());
+       for(String id:new String[]{"STM32F103C8T6","STM32H743ZIT6","PA9","GPIO_PIN_13","USART1_TX","ADC1_IN0","SPI6","DMA2_Stream3"})
+         ok(id.equals(f.invoke(null,chip,id)));
+       for(String[] pair:new String[][]{
+         {"FDCAN2 Mode and Configuration","FDCAN2 模式与配置"},
+         {"GPDMA1 Channel 15","GPDMA1 通道 15"},
+         {"TIM17 Clock Source","TIM17 时钟源"},
+         {"LPUART1 global interrupt","LPUART1 全局中断"},
+         {"SPI6 Clock (MHz)","SPI6 时钟 (MHz)"},
+         {"SDMMC2 Settings","SDMMC2 设置"},
+         {"without TrustZone activated ?","不启用 TrustZone"},
+         {"with TrustZone activated ?","启用 TrustZone"}
+       })ok(f.invoke(null,chip,pair[0]).toString().startsWith(pair[1]));
        gfx.dispose();
-       System.out.println("PASS "+System.getProperty("cubezh.mode")+" width "+pref);
+       System.out.println("PASS "+System.getProperty("stm32cubemxzh.mode")+" width "+pref);
      }catch(Exception ex){throw new RuntimeException(ex);}
    });
    System.exit(0);

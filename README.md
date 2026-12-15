@@ -1,44 +1,70 @@
-# CubeZH · STM32CubeMX 中英双语启动器
+# STM32CubeMX-ZH
 
-在配置 STM32 外设时查看中文说明，同时保留英文术语，方便对照教程和数据手册。CubeZH 使用 Java Agent 在当前进程中处理 Swing 界面文字，词库包含 1,203 条离线译文。
+STM32CubeMX-ZH 是传统 Windows 版 STM32CubeMX 的非官方汉化启动器。双语模式把中文和英文原文并列显示，方便对照英文教程。紧凑模式优先显示中文，部分控件可悬停查看原文。工具使用 1,431 条本地译文，不修改 CubeMX 安装文件、芯片数据库或代码生成模板。
 
-**适用范围仅限 Windows x64、STM32CubeMX 内部版本 `6.17.0-RC5`、内置 Java 21。** 启动器按 EXE 的产品版本检查，其他构建（包括仅显示 `6.17.0` 的构建）不能启用汉化。
+**[下载 v2.1.0 · Windows x64](https://github.com/CianBluen/STM32CubeMX-ZH/releases/download/v2.1.0/STM32CubeMX-ZH-2.1.0.zip)** · [发布说明与 SHA-256 校验](https://github.com/CianBluen/STM32CubeMX-ZH/releases/tag/v2.1.0) · [全部实测型号](docs/compatibility.md) · [使用说明](使用说明.md)
 
-[下载 v2.0.1 Windows 版](https://github.com/CianBluen/CubeZH/releases/download/v2.0.1/CubeZH-2.0.1.zip) · [发布与校验文件](https://github.com/CianBluen/CubeZH/releases/tag/v2.0.1) · [测试记录](docs/verification.md)
+![STM32CubeMX-ZH 启动器，查询 STM32F103C8T6](docs/launcher.png)
 
-![STM32F103C8T6 的 GPIO、ADC 和 USART 配置界面](docs/gpio.png)
+## 快速开始
 
-## 开始使用
+1. 安装 [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html)，保存工程并退出已打开的 CubeMX。
+2. 完整解压下载的 **STM32CubeMX-ZH-2.1.0.zip**，双击 `STM32CubeMX-ZH.exe`。GitHub 自动生成的 Source code 压缩包需要自行构建。
+3. 选择包含 `STM32CubeMX.exe` 的安装目录。可输入 `F103C8T6`、`STM32F407VGT6` 或 `H743` 查询当前版本的芯片库。
+4. 检查通过后，点击“启动双语版”。需要切回英文时，退出后用原版快捷方式启动。
 
-1. 先从 [ST 官网](https://www.st.com/en/development-tools/stm32cubemx.html) 获取并安装匹配的 STM32CubeMX。保存工程并退出所有 CubeMX 窗口。
-2. 下载 Release 附件 **CubeZH-2.0.1.zip**，完整解压到可写目录。GitHub 自动生成的 Source code 压缩包只含源码。
-3. 双击 `CubeZH.exe`，确认安装路径，必要时点“浏览”选择含 `STM32CubeMX.exe` 的目录。
-4. 点“启动双语版”。需要节省空间时勾选“紧凑模式”。部分表格、时钟树和窄控件可悬停约半秒查看中英对照。
+## 兼容哪些版本
 
-要切回英文，关闭 CubeMX 后使用原快捷方式。工具不向 CubeMX 安装目录写入补丁，两种启动方式共用 CubeMX 的工程历史、用户偏好和固件库。工具没有数字签名，可核对 Release 的 SHA-256 或自行构建。
+| STM32CubeMX 版本 | 测试范围 |
+| --- | --- |
+| **6.8.1-RC4**，Java 11.0.17 | 实测 F407 界面、28 个参考型号的工程保存、F103 工程生成 |
+| **6.17.0-RC5**，Java 21.0.9 | 实测 G474 界面、34 个参考型号的工程保存、F103 工程生成与固件编译 |
+| 6.8.x 至 6.19.x 的其他正式版与 RC 构建 | 可尝试启动，未逐版本验证。需要通过本机 Java、主程序和 Swing 控件检查 |
+| STM32CubeMX2、其他 IDE 内嵌的配置界面 | 不适用 |
 
-## 覆盖范围和测试
+适用于 Windows x64 和内置 Java 11 至 25。已在 Java 11、17、21、22、25 上测试双语与紧凑模式控件。运行时检查通过并不保证所有页面都能正常汉化。
 
-部分自绘区域、动态提示、嵌入式网页和图片保留英文。窄列可能截断，专业参数请对照英文原文。可在启动器中编辑 UTF-8 格式的 [中文词库](中文词库.json)，重新检查并重启后生效。
+## 哪些芯片做过对照
 
-用 STM32F103C8T6 的两套 CMake 测试工程分别验证了英文、双语和紧凑模式。每套工程的三组生成文件、ELF 和 BIN 分别一致。未验证所有外设和实板运行。详见[测试环境与结果](docs/verification.md)及[使用说明](使用说明.md)。
+以下按系列列出 35 个参考型号，省略共同前缀 STM32。小写 x 为 ST 数据库的通配位。具体型号能否选用取决于所选 CubeMX 的官方数据库和对应固件包。
 
-## 从源码构建
+| 系列 | 做过工程保存对照的型号 |
+| --- | --- |
+| C0、F0、F1、F2、F3 | C011F6Px、F030C8Tx、F103C8Tx、F103ZEHx、F205RBTx、F301C6Tx |
+| F4、F7 | F401CCUx、F407VGTx、F411CEUx、F429ZITx、F746ZGYx、F767ZITx |
+| G0、G4、H5、H7 | G030C8Tx、G431CBTx、G474RETx、H563ZITx、H743ZITx、H750VBTx |
+| L0、L1、L4、L4+、L5 | L031K6Tx、L100C6Ux、L476RGTx、L4P5AGIx、L552CCTx |
+| U0、U3、U5、N6 | U031C6Tx、U375CETx、U575ZITx、N645A0HxQ |
+| WB、WB0、WBA、WL、WL3 | WB55RGVx、WB05KZVx、WBA52CEUx、WBA50KGUx、WLE5JCIx、WL3RK8Vx |
+| MP1、MP2 | MP131AAEx、MP211AALx |
 
-使用 Windows、PowerShell 7、CubeMX 自带的 Java 21 开发工具和 .NET Framework 4.x 的 C# 编译器。构建脚本默认使用 `D:\stm32cubemx`。若安装位置不同，先把 `build.ps1` 中指向该目录的两处路径改为实际路径。运行时推荐用图形启动器，诊断用的 BAT 也固定使用上述目录。
+同一 CubeMX 版本下，英文版与双语版保存的 **62 组 .ioc 文件逐字节一致**。其中 F103C8T6 另做了代码生成对照，6.17.0-RC5 上的两份 BIN 也一致。其他型号主要验证加载和保存，未逐一验证外设功能、编译和实板运行。详见[按版本列出的型号清单](docs/compatibility.md)与[测试记录](docs/verification.md)。
 
-在仓库根目录执行以下命令。构建产物为 `CubeZH.exe`、`CubeZH.jar` 和 `Display.jar`，运行时保留同目录的词库和 `static.txt`。
+## 哪些地方已汉化，哪些仍是英文
+
+| 区域 | 当前表现 |
+| --- | --- |
+| 常用菜单、首页、芯片选型、引脚配置、工程管理、代码生成设置 | 已覆盖常用标签和操作，少数选项仍缺词 |
+| 时钟树、窄按钮、表头、外设参数与下拉项 | 部分保留英文或只显示短译，鼠标停留约半秒可在部分控件上查看中英对照 |
+| 自绘图形、动态报错、部分弹窗和帮助提示、未知 HTML | 覆盖不完整，可能只显示英文 |
+| 欢迎页图片、嵌入式网页、外部帮助文档 | 未汉化 |
+| 芯片型号、引脚、寄存器、代码标识符、用户输入和生成文件 | 有意保留原文。遇到参数歧义请核对英文值 |
+
+可在启动器里编辑 [中文词库.json](中文词库.json)，重新检查并重启后生效。缺词记录只采集白名单中的部分静态文字。窄列或高缩放下仍可能发生截断。
+
+![6.8.1-RC4 上的 STM32F407 双语界面](docs/f407.png)
+
+![6.17.0-RC5 上的 STM32G474 紧凑界面](docs/g474.png)
+
+## 构建和回归
+
+在 Windows 的 PowerShell 7 中使用 JDK 21 和系统 .NET Framework 4.x 编译器构建。构建时用本地 ASM 源码编译独立命名空间，发布时请附带 ASM-LICENSE.txt。产物为 STM32CubeMX-ZH.exe、STM32CubeMX-ZH.jar、Display.jar，须配合中文词库.json 与 static.txt 使用。
 
 ```powershell
-.\build.ps1
-$mx = 'D:\stm32cubemx'  # 按安装位置调整
-& "$mx\jre\bin\javac.exe" -encoding UTF-8 -d tests tests\CheckZHRegression.java
-foreach ($mode in 'dual','compact') {
-    & "$mx\jre\bin\java.exe" '-Djava.awt.headless=true' "-Dcubezh.mode=$mode" '-javaagent:CubeZH.jar' -cp "tests;$mx\STM32CubeMX.exe" CheckZHRegression
-    if ($LASTEXITCODE) { throw "Regression failed for $mode" }
-}
+.\build.ps1 -JavaHome 'D:\stm32cubemx\jre'
+.\tests\run.ps1 -Installations @('D:\stm32cubemx') -JavaHome 'D:\stm32cubemx\jre'
 ```
 
-## 项目说明
+## 说明
 
-这是独立的非官方项目，与 STMicroelectronics 无隶属关系。发布包不含 STM32CubeMX、ST 固件库或用户工程。独立启动和兼容性检查的设计参考了 [CubeMX-CN](https://github.com/NingZiXi/CubeMX-CN) 与 [STM32CubeMX-Chinese-Patcher](https://github.com/fraternity-z/STM32CubeMX-Chinese-Patcher)。
+这是独立的非官方工具。没有打包 ST 主程序、芯片数据库或固件。需要自行安装 [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html)。参考 [CubeMX-CN](https://github.com/NingZiXi/CubeMX-CN) 的独立启动思路和 [STM32CubeMX-Chinese-Patcher](https://github.com/fraternity-z/STM32CubeMX-Chinese-Patcher) 的兼容性检查思路。字节码处理使用 [ASM 9.8](https://asm.ow2.io/)。

@@ -11,3 +11,5 @@
 build/
 bin/
 obj/
+
+!src/asm-9.8-sources.jar

@@ -1,4 +1,4 @@
-package cubezh;
+package stm32cubemxzh;
 import java.awt.*;
 import java.awt.event.*;
 import java.nio.file.*;
@@ -11,16 +11,23 @@ public class Display {
  private static final Map<String,String> words=new HashMap<>();
  private static final Map<String,String> exact=new HashMap<>();
  private static final Set<String> known=new HashSet<>(),seen=ConcurrentHashMap.newKeySet();
+ private static final Map<String,String> SHORT=Map.of(
+     "gpio output level","电平",
+     "gpio pull-up/pull-down","上下拉",
+     "maximum output speed","速度",
+     "pinout view","引脚",
+     "system view","系统",
+     "show only modified pins","仅看修改项");
  private static Path log;
- private static final ExecutorService writer=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"CubeZH");t.setDaemon(true);return t;});
+ private static final ExecutorService writer=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"STM32CubeMX-ZH");t.setDaemon(true);return t;});
  private static String key(String s){return s.trim().replaceAll("[.:…]+$","").trim().toLowerCase(Locale.ROOT);}
- private static final boolean compact="compact".equals(System.getProperty("cubezh.mode"));
+ private static final boolean compact="compact".equals(System.getProperty("stm32cubemxzh.mode"));
  private static final Set<String> ambiguous=new HashSet<>();
  private static boolean protectedArea(Component c){
    for(Component a=c;a!=null;a=a.getParent()){
      if(a instanceof javax.swing.text.JTextComponent || a instanceof JFileChooser ||
         a instanceof CellRendererPane && !(a.getParent() instanceof JTableHeader) ||
-        a instanceof JComboBox<?> box && box.isEditable())return true;
+        a instanceof JComboBox<?> && ((JComboBox<?>)a).isEditable())return true;
    }
    return false;
  }
@@ -58,7 +65,9 @@ public class Display {
           (c.getClass().getName().startsWith("com.st.")&&c.getClass().getSimpleName().equals("SliderLabel"));
  }
  public static String html(Object owner,String s){
-   if(!(owner instanceof JComponent c)||protectedArea(c)||s==null||s.length()>2048||!uiHtml(c,s))return s;
+   if(!(owner instanceof JComponent))return s;
+   JComponent c=(JComponent)owner;
+   if(protectedArea(c)||s==null||s.length()>2048||!uiHtml(c,s))return s;
    if(s.contains("Select Pins from table to configure them.")&&s.contains("Multiple selection is Allowed.")&&s.length()<120)
      return "<html>请在表格中选中要配置的引脚，支持多选。</html>";
    if(s.equalsIgnoreCase("<html>Commercial<br>Part Number</html>"))return "<html>订购型号<br>Part No.</html>";
@@ -83,6 +92,7 @@ public class Display {
    if(s==null||s.isBlank()||s.length()>500)return null;
    String zh=exact.get(s.trim());
    if(zh==null)zh=words.get(key(s));
+   if(zh==null)zh=PeripheralText.match(s,exact);
    if(zh==null||zh.equalsIgnoreCase(s.trim()))return null;
    return zh;
  }
@@ -96,7 +106,8 @@ public class Display {
    return render(tabs,s,false);
  }
  private static boolean mnemonicTab(Object obj,String s){
-   if(obj instanceof JTabbedPane tabs && s!=null){
+   if(obj instanceof JTabbedPane && s!=null){
+     JTabbedPane tabs=(JTabbedPane)obj;
      for(int i=0;i<tabs.getTabCount();i++)
        if(tabs.getDisplayedMnemonicIndexAt(i)>=0&&s.equals(tabs.getTitleAt(i)))return true;
    }
@@ -109,14 +120,15 @@ public class Display {
    return mnemonicTab(obj,s)?s:render(obj,s,true);
  }
  private static String render(Object obj,String s,boolean fit){
-   if(s==null||!(obj instanceof JComponent c))return s;
+   if(s==null||!(obj instanceof JComponent))return s;
+   JComponent c=(JComponent)obj;
    try{
      if(!(c instanceof JLabel||c instanceof AbstractButton||c instanceof JTabbedPane||c instanceof JToolTip))return s;
-     if(c.getParent() instanceof CellRendererPane pane && pane.getParent() instanceof JComboBox<?> box && !box.isEditable()
+     if(c.getParent() instanceof CellRendererPane && c.getParent().getParent() instanceof JComboBox<?> && !((JComboBox<?>)c.getParent().getParent()).isEditable()
         && (s.equals("Group By Peripherals")||s.equals("Group By GPIOs")) && chinese(s)!=null)return compact?chinese(s):translate(s);
      if(protectedArea(c) || c.getClass().getSimpleName().equals("labelForScale"))return s;
-     if(c instanceof AbstractButton b && b.getDisplayedMnemonicIndex()>=0)return s;
-     if(c instanceof JLabel l && l.getDisplayedMnemonicIndex()>=0)return s;
+     if(c instanceof AbstractButton && ((AbstractButton)c).getDisplayedMnemonicIndex()>=0)return s;
+     if(c instanceof JLabel && ((JLabel)c).getDisplayedMnemonicIndex()>=0)return s;
      String both=translate(s);
      if(both==null){
        if((c instanceof JMenuItem||c instanceof AbstractButton||c instanceof JTabbedPane)&&known.contains(s)){
@@ -131,20 +143,12 @@ public class Display {
      if(compact||s.trim().startsWith("ACCESS TO ")||s.trim().endsWith(" Selector")||c.getParent() instanceof CellRendererPane)both=zh;
      if(fit&&!(c instanceof JMenuItem||c instanceof JTabbedPane||c instanceof JToolTip)&&c.getWidth()>0){
        Insets i=c.getInsets();
-       Icon icon=c instanceof JLabel a?a.getIcon():((AbstractButton)c).getIcon();
+       Icon icon=c instanceof JLabel?((JLabel)c).getIcon():((AbstractButton)c).getIcon();
        int space=c.getWidth()-i.left-i.right-(icon==null?0:icon.getIconWidth()+5);
        FontMetrics metrics=c.getFontMetrics(c.getFont());
        if(metrics.stringWidth(both)>space){
          if(metrics.stringWidth(zh)<=space)return zh;
-         String shortText=switch(key(s)){
-           case "gpio output level" -> "电平";
-           case "gpio pull-up/pull-down" -> "上下拉";
-           case "maximum output speed" -> "速度";
-           case "pinout view" -> "引脚";
-           case "system view" -> "系统";
-           case "show only modified pins" -> "仅看修改项";
-           default -> s;
-         };
+         String shortText=SHORT.getOrDefault(key(s),s);
          return metrics.stringWidth(shortText)<=space?shortText:s;
        }
      }
@@ -157,10 +161,11 @@ public class Display {
    Hover(){timer.setRepeats(false);}
    public void eventDispatched(AWTEvent e){
      if(!EventQueue.isDispatchThread())return;
-     if(e instanceof WindowEvent w && w.getID()!=WindowEvent.WINDOW_DEACTIVATED)return;
+     if(e instanceof WindowEvent && e.getID()!=WindowEvent.WINDOW_DEACTIVATED)return;
      timer.stop();over=null;p=null;
      if(popup!=null){Popup old=popup;popup=null;old.hide();}
-     if(e instanceof MouseEvent m&&m.getID()==MouseEvent.MOUSE_MOVED){
+     if(e instanceof MouseEvent && e.getID()==MouseEvent.MOUSE_MOVED){
+       MouseEvent m=(MouseEvent)e;
        over=m.getComponent();p=m.getPoint();timer.restart();
      }
    }
@@ -172,25 +177,26 @@ public class Display {
        if(protectedArea(c))return;
        Point q=SwingUtilities.convertPoint(over,p,c);
        String s=null;
-       if(c instanceof AbstractButton b)s=b.getText();
-       else if(c instanceof JLabel a)s=a.getText();
-       else if(c instanceof JTable t&&t.rowAtPoint(q)>=0&&t.columnAtPoint(q)>=0){
+       if(c instanceof AbstractButton)s=((AbstractButton)c).getText();
+       else if(c instanceof JLabel)s=((JLabel)c).getText();
+       else if(c instanceof JTable&&((JTable)c).rowAtPoint(q)>=0&&((JTable)c).columnAtPoint(q)>=0){
+         JTable t=(JTable)c;
          int row=t.rowAtPoint(q),col=t.columnAtPoint(q);
          String column=t.getColumnName(col).toLowerCase(Locale.ROOT);
          if(column.contains("label")||column.contains("path")||column.contains("project")||column.contains("file")||column.contains("user name")||t.isEditing())return;
          s=String.valueOf(t.getValueAt(row,col));
        }
-       else if(c instanceof JTableHeader h&&h.columnAtPoint(q)>=0)s=String.valueOf(h.getColumnModel().getColumn(h.columnAtPoint(q)).getHeaderValue());
-       else if(c instanceof JTree t&&t.getPathForLocation(q.x,q.y)!=null)s=t.getPathForLocation(q.x,q.y).getLastPathComponent().toString();
-       else if(c instanceof JComboBox<?> b)s=String.valueOf(b.getSelectedItem());
-       else if(c instanceof JList<?> l&&l.locationToIndex(q)>=0&&l.getCellBounds(l.locationToIndex(q),l.locationToIndex(q)).contains(q))s=String.valueOf(l.getModel().getElementAt(l.locationToIndex(q)));
-       else if(c instanceof JTabbedPane t&&t.indexAtLocation(q.x,q.y)>=0)s=t.getTitleAt(t.indexAtLocation(q.x,q.y));
-       if(s!=null&&s.regionMatches(true,0,"<html>",0,6)&&(!(c instanceof JComponent jc)||!uiHtml(jc,s)))return;
+       else if(c instanceof JTableHeader&&((JTableHeader)c).columnAtPoint(q)>=0)s=String.valueOf(((JTableHeader)c).getColumnModel().getColumn(((JTableHeader)c).columnAtPoint(q)).getHeaderValue());
+       else if(c instanceof JTree&&((JTree)c).getPathForLocation(q.x,q.y)!=null)s=((JTree)c).getPathForLocation(q.x,q.y).getLastPathComponent().toString();
+       else if(c instanceof JComboBox<?>)s=String.valueOf(((JComboBox<?>)c).getSelectedItem());
+       else if(c instanceof JList<?>&&((JList<?>)c).locationToIndex(q)>=0&&((JList<?>)c).getCellBounds(((JList<?>)c).locationToIndex(q),((JList<?>)c).locationToIndex(q)).contains(q))s=String.valueOf(((JList<?>)c).getModel().getElementAt(((JList<?>)c).locationToIndex(q)));
+       else if(c instanceof JTabbedPane&&((JTabbedPane)c).indexAtLocation(q.x,q.y)>=0)s=((JTabbedPane)c).getTitleAt(((JTabbedPane)c).indexAtLocation(q.x,q.y));
+       if(s!=null&&s.regionMatches(true,0,"<html>",0,6)&&(!(c instanceof JComponent)||!uiHtml((JComponent)c,s)))return;
        if(s!=null&&s.startsWith("<html>")&&c.getClass().getSimpleName().equals("SliderLabel")&&s.contains("</b>"))s=s.substring(0,s.indexOf("</b>"));
        if(s!=null&&s.startsWith("<html>"))s=s.replaceAll("<[^>]+>"," ").replaceAll("\\s+"," ").trim();
        String both=translate(s);
        if(both==null||(!c.getClass().getSimpleName().equals("SliderLabel")&&Objects.equals(show(c,s),both)))return;
-       if(c instanceof JComponent jc&&translate(jc.getToolTipText())!=null)return;
+       if(c instanceof JComponent&&translate(((JComponent)c).getToolTipText())!=null)return;
        String escaped=both.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;");
        JLabel label=new JLabel(both.length()>45?"<html><body style='width:265px'>"+escaped+"</body></html>":both);
        label.setFont(new Font("Dialog",Font.PLAIN,14));label.setOpaque(true);label.setForeground(Color.WHITE);
@@ -206,5 +212,3 @@ public class Display {
    }
  }
 }
-
-
